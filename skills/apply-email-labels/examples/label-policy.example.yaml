@@ -1,0 +1,31 @@
+# A sample label policy. Replace the labels and criteria with your own.
+#
+# The same policy as one line, for the plugin setting "Label policy (YAML)":
+#
+# {labels: [{name: Receipts, criteria: 'The email is a receipt, invoice or payment confirmation for a purchase or subscription made by the mailbox owner.'}, {name: Travel, criteria: 'The email confirms, changes or cancels a booking for transport or accommodation, or carries a ticket, boarding pass or itinerary.'}, {name: Newsletters, criteria: 'The email is a recurring newsletter or digest that the mailbox owner subscribed to. A one-off marketing email does not count.'}, {name: 'Needs reply', criteria: 'A person, not an automated system, asks the mailbox owner a direct question or asks them to do something.'}]}
+
+version: 1
+
+# Set to true to let an agent create a label below that the mailbox lacks.
+create_missing_labels: false
+
+labels:
+  - name: Receipts
+    criteria: >-
+      The email is a receipt, invoice or payment confirmation for a purchase
+      or subscription made by the mailbox owner.
+
+  - name: Travel
+    criteria: >-
+      The email confirms, changes or cancels a booking for transport or
+      accommodation, or carries a ticket, boarding pass or itinerary.
+
+  - name: Newsletters
+    criteria: >-
+      The email is a recurring newsletter or digest that the mailbox owner
+      subscribed to. A one-off marketing email does not count.
+
+  - name: Needs reply
+    criteria: >-
+      A person, not an automated system, asks the mailbox owner a direct
+      question or asks them to do something.

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmperorRAG/emails/blob/main/skills/apply-email-labels/references/label-policy.schema.json",
+  "title": "Email label policy",
+  "description": "The labels an agent may apply to emails, with the criteria for when each label must be applied. Written as YAML and validated in this form.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["labels"],
+  "properties": {
+    "version": {
+      "description": "Schema version. Only 1 is defined.",
+      "const": 1
+    },
+    "create_missing_labels": {
+      "description": "Whether an agent may create a listed label that does not exist in the mailbox yet.",
+      "type": "boolean",
+      "default": false
+    },
+    "labels": {
+      "description": "The allowed labels. Names must also be unique without regard to case, and must not be a reserved label of the email service; a JSON Schema cannot express those two rules.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "criteria"],
+        "properties": {
+          "name": {
+            "description": "The label's display name, exactly as it appears in the mailbox, with the full path for a nested label.",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "criteria": {
+            "description": "A plain-language condition. When an email meets it, the label must be applied.",
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}
