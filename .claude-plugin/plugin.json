@@ -1,0 +1,24 @@
+{
+  "name": "emails",
+  "displayName": "Emails",
+  "version": "0.1.0",
+  "description": "Helps Claude agents work with email. The first skill applies labels to Gmail messages and threads, using only the labels you allow and the criteria you set, through the Gmail connector on your Claude account. Gmail is the only email service supported so far.",
+  "author": {
+    "name": "EmperorRAG",
+    "url": "https://github.com/EmperorRAG"
+  },
+  "homepage": "https://github.com/EmperorRAG/emails#readme",
+  "repository": "https://github.com/EmperorRAG/emails",
+  "license": "MIT",
+  "keywords": ["email", "gmail", "labels", "inbox", "triage"],
+  "supportUrl": "https://github.com/EmperorRAG/emails/issues",
+  "privacyPolicyUrl": "https://github.com/EmperorRAG/emails/blob/main/PRIVACY.md",
+  "userConfig": {
+    "label_policy": {
+      "type": "string",
+      "title": "Label policy (YAML)",
+      "description": "One line of YAML that lists the labels agents may apply and the criteria for when each must be applied. Example: {labels: [{name: Receipts, criteria: 'Receipts, invoices and payment confirmations'}]}",
+      "required": true
+    }
+  }
+}
