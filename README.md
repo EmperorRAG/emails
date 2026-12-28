@@ -112,7 +112,9 @@ Whether Claude asks you before each label change depends on where the skill runs
 
 The skill waits whenever it is asked to and never works around a refusal. Do not count on a prompt appearing, though. If you want to approve every change, use a permission mode that asks first.
 
-To let an agent label mail without you present, allow the connector's label tools in the place that decides for your surface. Before you do, note that the allowance covers every conversation, and that the same tools can also add Gmail's system labels, which this skill never does.
+To let an agent label mail without you present, allow the connector tools the skill uses in the place that decides for your surface. In chat and Cowork these are the tools that add or create labels. In Claude Code they are all the tools the skill calls, including the ones that search and read mail. The [Gmail profile](skills/apply-email-labels/references/connectors/gmail.md) lists them under "Tools the skill may call".
+
+Before you do, note that the allowance covers every conversation, that in Claude Code it lets every session read mail without asking, and that the label tools can also add Gmail's system labels, which this skill never does.
 
 An unattended Claude Code run also needs permission to read the plugin's own files, because the skill reads its reference files from the plugin folder. Without that permission the skill stops before it touches the mailbox.
 

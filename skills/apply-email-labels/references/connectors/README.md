@@ -27,7 +27,7 @@ Name the file after the service, in lowercase, and give it these sections:
 | `list-labels` | Return every label in the mailbox with its display name and whatever identifier the other tools take | Always |
 | `read-email` | Return a message's or thread's sender, recipients, subject, date, snippet and current labels, and its body on request | Always |
 | `add-labels` | Add one or more labels to a message or a thread without touching its other labels | Always |
-| `find-emails` | Search or list messages or threads | Only for requests that describe a scope |
+| `find-emails` | Search or list messages or threads | Only when the request does not identify the emails |
 | `create-label` | Create a label with a given display name | Only when the policy sets `create_missing_labels: true` |
 
 A connector that cannot provide every capability marked "Always" cannot be supported.

@@ -14,9 +14,11 @@ Settle which state applies:
 
 - **Not connected.** No Gmail tool is found. The connector is not connected, is switched off for this conversation, or its sign-in has expired. Stop, apply nothing, and ask the user to connect or reconnect Gmail in Claude's connector settings at https://claude.ai/customize/connectors. Do not attempt a sign-in, and do not ask for credentials.
 - **Label tools unavailable.** Gmail's read tools are present, but `list_labels` is missing, or both `label_thread` and `label_message` are missing. The label tools are blocked or switched off, in the connector's tool permissions or by the organization. Say so and stop. Do not suggest reconnecting.
-- **Ready.** `list_labels`, one of `get_thread` or `get_message`, and the add-label tool that the request needs are present. `search_threads` is needed only for a request that describes a scope, and `create_label` only when the policy allows creating labels.
+- **Ready.** `list_labels`, one of `get_thread` or `get_message`, and the add-label tool that the request needs are present. `search_threads` is needed only when the request does not identify the emails, and `create_label` only when the policy allows creating labels.
 
 When only one add-label tool is present: with only `label_message`, label each message of a thread. With only `label_thread`, a request that names one message of a longer thread cannot be met. Report it, and do not label the whole thread instead.
+
+If a tool that the request needs is missing in any other combination, such as both read tools, or `search_threads` when the emails must be found by search, say which tool is unavailable and stop.
 
 ## Tools the skill may call
 
@@ -57,7 +59,7 @@ Google's own sources disagree about messages that join a thread later: the tool'
 
 A nested label's display name is its full path, for example `Finance/Receipts`. Match the whole path against the policy name. A policy name `Receipts` does not match the mailbox label `Finance/Receipts`.
 
-Before creating a nested label, check in `list_labels` that every parent in its path exists. When a parent is missing, create the parent first only if the policy lists it too. Otherwise create nothing: report the label as missing and name the missing parent. If `create_label` fails, report the label as missing.
+A missing nested label may be marked to be created only when every parent in its path exists in `list_labels` or is itself a policy label that may be created. Check this when matching labels, not at creation. Otherwise drop the label for the run and report it as missing, naming the parent. Create a missing listed parent immediately before its child. If `create_label` fails, report the label as missing.
 
 ### Reserved labels
 
