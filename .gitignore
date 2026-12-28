@@ -1,0 +1,17 @@
+# Operating system files. The plugin directory refuses a plugin that contains them.
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Local settings, secrets and editor folders
+.claude/
+CLAUDE.local.md
+.env*
+.vscode/
+.idea/
+
+# Packaged copies of the plugin
+*.plugin
+*.zip
