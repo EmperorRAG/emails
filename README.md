@@ -25,6 +25,23 @@ The skill's steps name no email product. Everything specific to one email servic
 
 ## Install
 
+This repository is its own plugin marketplace, named `emperorrag`, so the plugin installs straight from GitHub. It does not have to be listed in Anthropic's plugin directory.
+
+### On your Claude account, for every Claude app
+
+Do this once. The plugin is saved to your Claude account, and is then available in chat, in Cowork and in Claude Code signed in with the same account, without installing it again.
+
+1. Open the plugins page at https://claude.ai/customize/plugins, or choose Customize and then Plugins in the Claude desktop app.
+2. Choose Add, then Add marketplace.
+3. Enter `EmperorRAG/emails` and confirm.
+4. Install Emails from the marketplace that appears.
+
+Claude Code needs v2.1.273 or later to receive the plugin this way, and lists it as `emails@synced`. Run `/reload-plugins` or start a new session to load it. On Team and Enterprise plans an Owner decides whether members may add their own marketplaces.
+
+If the page will not add the marketplace, choose Add, then Upload plugin, and upload a zip of this repository.
+
+### In Claude Code only
+
 In a Claude Code session, add this repository as a marketplace and install the plugin from it. Claude Code then asks for the label policy.
 
 ```text
@@ -44,7 +61,36 @@ claude plugin install emails@emperorrag
 
 The shell command does not ask for the label policy. Pass it with `--config` as shown below, or run `/plugin configure emails` in a session afterwards.
 
-In chat and Cowork, open the plugins page at https://claude.ai/customize/plugins and either add this repository as a marketplace or upload a zip of this folder.
+Recent versions of Claude Code do both steps with one command: `/plugin install emails --marketplace EmperorRAG/emails` in a session from v2.1.275, and `claude plugin install emails --marketplace EmperorRAG/emails` in a shell from v2.1.292.
+
+A plugin installed in Claude Code this way stays on that computer. It is not added to your Claude account.
+
+### From a Claude Code settings file
+
+Claude Code can also pick the plugin up from a settings file, with no commands. Add these two entries to the file, next to whatever it already holds:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "emperorrag": {
+      "source": { "source": "github", "repo": "EmperorRAG/emails" }
+    }
+  },
+  "enabledPlugins": {
+    "emails@emperorrag": true
+  }
+}
+```
+
+- In your user settings file, `~/.claude/settings.json`, Claude Code adds the marketplace and installs the plugin when it next starts, for every project on that computer.
+- In a project's `.claude/settings.json`, Claude Code makes the marketplace known to everyone who opens and trusts that project, and each of them installs the plugin from the plugins list.
+
+### Updates
+
+- **Claude account.** On the plugins page, choose Check for updates on the marketplace, or turn on Sync automatically.
+- **Claude Code.** Run `/plugin marketplace update emperorrag` in a session or `claude plugin update emails@emperorrag` in a shell. To have it happen by itself, run `/plugin`, open the Marketplaces tab, select the marketplace and turn on auto-update. Claude Code fetches a new copy of the plugin only when its version number has changed.
+
+### Try a local copy
 
 To try a local copy in Claude Code for one session:
 
@@ -76,7 +122,7 @@ Where to set it:
   claude plugin install emails@emperorrag --config "label_policy={labels: [{name: Receipts, criteria: 'Receipts and invoices'}]}"
   ```
 
-  The dialog takes one line. A policy of several lines also works if you write it yourself as the `label_policy` value under `pluginConfigs`, `emails@emperorrag`, `options` in your Claude Code user settings file.
+  The dialog takes one line. A policy of several lines also works if you write it yourself as the `label_policy` value under `pluginConfigs`, `emails@emperorrag`, `options` in your Claude Code user settings file. When the plugin came from your Claude account, the name there is `emails@synced`.
 
 - **Chat and Cowork.** These apps do not ask for plugin settings. Paste the policy into the conversation, or keep it in your project instructions, and the skill uses that. Several lines of ordinary YAML work there.
 
@@ -158,6 +204,8 @@ Check the plugin before pushing a change. This form of the command requires Clau
 ```bash
 claude plugin validate . --profile directory --strict
 ```
+
+Raise `version` in `.claude-plugin/plugin.json` with every change that people who installed the plugin should receive. Claude Code gives them a new copy only when the version changes.
 
 To support another email service, add a connector profile as described in [connectors/README.md](skills/apply-email-labels/references/connectors/README.md).
 
