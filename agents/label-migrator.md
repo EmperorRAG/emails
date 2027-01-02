@@ -132,9 +132,11 @@ In `apply` mode, finish with these lines and nothing else:
 
 - `moved: <number>`
 - `per label: <new label>=<number>, ...`
-- `unsure: <thread id> | <message id> | <sender> | <subject> | <label chosen> / <other label>` for each message where a second label was nearly as good, at most 20
+- `unsure: <thread id> | <message id> | <sender> | <subject> | <label chosen> / <other label>` for each unsure message, at most 20
 - `failed: <thread id> | <message id> | <sender> | <subject> | <reason>` for each message of yours that did not move
 - `sample: <thread id> | <message id> | <label chosen>` for two messages that moved
 - `complete: yes` when you read every page and nothing failed, otherwise `complete: no`
 
-In `preview` mode, finish with one line for each message, `<sender> | <subject> | <new label>`, with `| unsure` at the end where a second label was nearly as good, and then `would move: <number>`.
+In `preview` mode, finish with one line for each message, `<sender> | <subject> | <new label>`, with `| unsure` at the end of each unsure message, and then `would move: <number>`.
+
+A message is unsure when two criteria fit it and neither the rules nor the wording of the criteria decides between them. When a rule settled the choice, it is not unsure.
