@@ -9,7 +9,7 @@
     {
       "name": "emails",
       "source": "./",
-      "description": "Helps Claude agents work with email. The first skill applies labels to Gmail messages and threads, using only the labels you allow and the criteria you set, through the Gmail connector on your Claude account. Gmail is the only email service supported so far."
+      "description": "Helps Claude agents work with email. It applies labels to Gmail messages and threads, and moves mail in bulk from old labels to new ones with a swarm of Haiku agents, using only the labels you allow and the criteria you set, through the Gmail connector on your Claude account. Gmail is the only email service supported so far."
     }
   ]
 }

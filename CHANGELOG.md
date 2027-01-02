@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Skill and command `migrate-email-labels`: moves mail in bulk from old labels to the labels of the label policy, one label for each message.
+- Agent `label-migrator`: carries out one part of a migration on the Haiku model. Several run side by side.
+- Migration profile for Gmail, with the search form for labels, the way to split the work and the limits on speed.
+
 ## 0.1.0
 
 First version.

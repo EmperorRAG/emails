@@ -1,10 +1,10 @@
 ---
 name: apply-email-labels
-description: Applies labels to email messages or threads through the connected email service, using only the labels allowed by the configured label policy and the criteria set for each label. This skill should be used when the user asks to "label these emails", "apply the ... label", "add a label to this thread", "tag this email as ...", "categorize my inbox", "sort my mail into labels", "triage my email with labels", "show which labels you would apply", or when an agent has to update emails with provided labels. It only adds labels and is not for removing labels, archiving or any other mailbox change.
+description: Applies labels to email messages or threads through the connected email service, using only the labels allowed by the configured label policy and the criteria set for each label. This skill should be used when the user asks to "label these emails", "apply the ... label", "add a label to this thread", "tag this email as ...", "categorize my inbox", "sort my mail into labels", "triage my email with labels", "show which labels you would apply", or when an agent has to update emails with provided labels. It only adds labels and is not for removing labels, archiving or any other mailbox change. To move mail from old labels to new ones, use migrate-email-labels.
 license: MIT
 compatibility: Requires a connected email connector that can read email and list and add labels, and that has a connector profile in this skill.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Apply email labels

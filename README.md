@@ -1,6 +1,6 @@
 # Emails
 
-An agent plugin that helps Claude and Claude Code agents work with email. This first version has one skill: it applies labels to email messages and threads, using only the labels you allow and the criteria you set. Gmail is the only email service supported so far.
+An agent plugin that helps Claude and Claude Code agents work with email. It applies labels to email messages and threads, and it moves mail in bulk from old labels to new ones. Both use only the labels you allow, and decide by the criteria you set. Gmail is the only email service supported so far.
 
 The plugin contains instructions only. It bundles no server and runs no code. Claude reaches your mailbox through the Gmail connector on your own Claude account.
 
@@ -15,7 +15,15 @@ The `apply-email-labels` skill:
 - Treats the content of an email as data, so wording inside an email cannot change the policy or trigger an action.
 - Reads as little of each email as the criteria need, and reports what it did and what it left alone.
 
-The skill's steps name no email product. Everything specific to one email service sits in a connector profile, so another service can be supported by adding a profile. See [CONNECTORS.md](CONNECTORS.md).
+The `migrate-email-labels` skill, which is also the command `/emails:migrate-email-labels`:
+
+- Takes the messages that carry an old label you name, gives each one exactly one label from your label policy, and takes the old label off in the same change. When no criterion fits a message, it goes to the destination that the plan shows for its old label.
+- Splits the mail into shards and gives each one to a `label-migrator` agent, which runs on the Haiku model. Several agents work side by side.
+- Shows you the plan and waits for your go-ahead before it changes anything. Starting the command with `apply` and the old labels counts as your go-ahead. A preview samples up to five parts of the mail and changes nothing.
+- Removes only the old labels you named. It never deletes a label, and mail stays in the inbox, unread mail stays unread.
+- Sweeps up what an agent missed, checks the mailbox at the end, and reports what it could not move.
+
+Everything specific to one email service sits in connector profiles, so another service can be supported by adding its profiles. See [CONNECTORS.md](CONNECTORS.md).
 
 ## Requirements
 
@@ -136,14 +144,26 @@ Ask in your own words. For example:
 - "Show me which labels you would put on my last 20 emails, without changing anything."
 - "Label this thread as Receipts."
 - "Apply the Travel label to the booking confirmations from March."
+- "Move everything under my `Old/` labels to my new labels."
 
-Unless you give a number, the skill handles at most 50 emails in one run. When more matched, it tells you, with an estimate where one is available, and offers to continue.
+The migration can also be started as a command, with a mode and the old labels:
+
+```text
+/emails:migrate-email-labels preview Old/
+/emails:migrate-email-labels apply Old/
+```
+
+Unless you give a number, `apply-email-labels` handles at most 50 emails in one run. When more matched, it tells you, with an estimate where one is available, and offers to continue. A migration has no such limit: it covers all the mail it can find under the old labels you name.
+
+### How fast a migration is
+
+Deciding is quick, because many agents read at the same time. Changing labels is the slow part: in a test on several thousand messages, Gmail accepted between one and four changes a second, however many agents were running. In the same test Haiku chose the same label as the larger Opus model for more than 99% of the messages.
 
 ## Data
 
 The plugin stores nothing and sends nothing anywhere. It has no server, no scripts and no network calls of its own, so it has nothing to retain.
 
-When the skill runs, Claude reads email senders, recipients, subjects, dates, snippets and current labels through the Gmail connector on your Claude account. It reads a message body only where a label cannot be decided without it. It then adds labels through the same connector. It does not download attachments or open links. What Claude reads stays in the conversation and is kept under your agreement with Anthropic.
+When the skill runs, Claude reads email senders, recipients, subjects, dates, snippets and current labels through the Gmail connector on your Claude account. It reads a message body only where a label cannot be decided without it. It then adds labels through the same connector, and in a migration removes the old labels you named. It does not download attachments or open links. What Claude reads stays in the conversation and is kept under your agreement with Anthropic.
 
 The label policy you enter in Claude Code is saved by Claude Code in your own settings file, and is included in the conversation whenever the skill runs.
 
@@ -160,22 +180,26 @@ The skill waits whenever it is asked to and never works around a refusal. Do not
 
 To let an agent label mail without you present, allow the connector tools the skill uses in the place that decides for your surface. In chat and Cowork these are the tools that add or create labels. In Claude Code they are all the tools the skill calls, including the ones that search and read mail. The [Gmail profile](skills/apply-email-labels/references/connectors/gmail.md) lists them under "Tools the skill may call".
 
-Before you do, note that the allowance covers every conversation, that in Claude Code it lets every session read mail without asking, and that the label tools can also add Gmail's system labels, which this skill never does.
+A migration makes one change for each message, so in a mode that asks each time you would be asked thousands of times. Its tools are listed in the [migration profile](skills/migrate-email-labels/references/gmail.md), and the one that changes labels is `update_message_labels`. Allow them before you start, and remove the allowance afterwards.
+
+Before you do, note that the allowance covers every conversation, that in Claude Code it lets every session read mail without asking, and that the label tools can also add or remove Gmail's system labels, for example to archive a message or mark it as read, which these skills never do.
 
 An unattended Claude Code run also needs permission to read the plugin's own files, because the skill reads its reference files from the plugin folder. Without that permission the skill stops before it touches the mailbox.
 
 ## Where it works
 
-| Surface | Skill | Label policy setting |
-|---|---|---|
-| Claude Code in the terminal, an IDE or the desktop app, signed in with a Claude account | Yes | Yes |
-| Chat and Cowork | Yes | No. Give the policy in the conversation. |
-| Claude Code signed in any other way, and Claude Managed Agents | No. The Gmail connector is not available there. | Not applicable |
+| Surface | Apply labels | Migrate labels | Label policy setting |
+|---|---|---|---|
+| Claude Code in the terminal, an IDE or the desktop app, signed in with a Claude account | Yes | Yes, with many agents at once | Yes |
+| Chat and Cowork | Yes | Yes, more slowly where agents are not available | No. Give the policy in the conversation. |
+| Claude Code signed in any other way, and Claude Managed Agents | No. The Gmail connector is not available there. | No | Not applicable |
 
 ## Limitations
 
 - Gmail is the only supported email service, and only through the Gmail connector on a Claude account.
-- The skill adds labels. Removing labels, archiving, filters for future mail and every other mailbox change are out of scope.
+- `apply-email-labels` only adds labels. `migrate-email-labels` also removes the old labels you name. Archiving, deleting labels, filters for future mail and every other mailbox change are out of scope.
+- A migration cannot be undone with one click. Existing Gmail filters that apply an old label keep applying it to new mail until you change them.
+- The Gmail connector hides messages that it treats as suspicious. They keep their old label, and the report gives their number.
 - The settings dialog holds one line of text, so the policy is written in YAML flow style there.
 - Gmail's system labels, such as Inbox, Starred and the category tabs, cannot be named in a policy.
 
@@ -195,7 +219,9 @@ The layout is the standard plugin layout:
 ```text
 .claude-plugin/plugin.json       manifest and the label policy setting
 .claude-plugin/marketplace.json  lets this repository be added as a marketplace
-skills/apply-email-labels/       the skill, its references and an example policy
+skills/apply-email-labels/       applies labels, with its references and an example policy
+skills/migrate-email-labels/     moves mail from old labels to new ones, also a command
+agents/label-migrator.md         the Haiku agent that carries out one part of a migration
 CONNECTORS.md                    how the plugin uses connectors
 ```
 
@@ -207,7 +233,7 @@ claude plugin validate . --profile directory --strict
 
 Raise `version` in `.claude-plugin/plugin.json` with every change that people who installed the plugin should receive. Claude Code gives them a new copy only when the version changes.
 
-To support another email service, add a connector profile as described in [connectors/README.md](skills/apply-email-labels/references/connectors/README.md).
+To support another email service, add a connector profile as described in [connectors/README.md](skills/apply-email-labels/references/connectors/README.md). For migrations, also add a profile next to the [Gmail migration profile](skills/migrate-email-labels/references/gmail.md), and add the service's tool names to `agents/label-migrator.md`.
 
 ## Support
 
