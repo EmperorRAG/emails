@@ -157,7 +157,7 @@ Unless you give a number, `apply-email-labels` handles at most 50 emails in one 
 
 ### How fast a migration is
 
-Deciding is quick, because many agents read at the same time. Changing labels is the slow part: in a test on several thousand messages, Gmail accepted between one and four changes a second, however many agents were running. In the same test Haiku chose the same label as the larger Opus model for more than 99% of the messages.
+Deciding is quick, because many agents read at the same time. Changing labels is the slow part: in a test on several thousand messages, Gmail accepted between one and four changes a second, however many agents were running. In the same test Haiku chose the same label as the larger Opus model for about 99% of the messages. Most of the rest came from one agent that repeated one wrong choice, so the skill compares the agents' results at the end.
 
 ## Data
 
