@@ -10,7 +10,7 @@ Nothing. The plugin's author receives no data from it. There is no account, no a
 
 To decide which labels apply, Claude reads email senders, recipients, subjects, dates, snippets and current labels through the email connector on your Claude account. It reads a message body only when a label cannot be decided without it. It does not download attachments or open links.
 
-To apply a label, Claude calls the same connector. The only change the plugin's skill makes to a mailbox is adding labels that your label policy allows and, when your policy permits it, creating a label that the policy lists.
+To apply a label, Claude calls the same connector. The plugin makes three kinds of change to a mailbox: it adds labels that your label policy allows, it removes old labels that you name when you ask for a migration, and, when your policy permits it, it creates a label that the policy lists.
 
 ## Where data goes
 

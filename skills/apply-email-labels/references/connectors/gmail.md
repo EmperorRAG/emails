@@ -96,7 +96,7 @@ Each message lists its current `labelIds`. Skip a label that is already present.
 
 ### Searching by label
 
-In `search_threads`, `label:` matches the display name, not the id. Quote a name that contains spaces, or replace its spaces and `/` with `-`. `has:nouserlabels` finds mail that has no user label.
+In `search_threads`, `label:` matches the display name, not the id. Replace every space and `/` in the name with `-`, because a quoted name that contains spaces can return nothing. `has:nouserlabels` finds mail that has no user label.
 
 ### Approvals
 

@@ -19,6 +19,7 @@ The machine-readable form of this schema is `label-policy.schema.json` in this d
 - A label that the policy does not list is never applied.
 - When a request names no labels, every listed label is considered for each email, and each one whose criteria are met is applied.
 - The criteria say when a label must be applied. The user or the operator can still ask directly for a listed label on emails they identify one by one, and the label is then applied there and reported as applied on request.
+- The `migrate-email-labels` skill uses the same policy in one different way: each message gets one label. When several fit, the order the user gives decides, or otherwise the order of this list. When none fits, the message goes to the destination that the plan shows for its old label.
 
 ## Validation rules
 
